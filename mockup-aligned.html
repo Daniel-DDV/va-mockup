@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Virtuele Assistent - Deployment Wizard</title>
+
+  <style>
+    /* Rijkshuisstijl Typography & Colors */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'RO Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #154273;
+      background-color: #F3F3F3;
+    }
+
+    /* UPDATED: Consistent container alignment */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 4rem; /* Increased from 2rem for consistent alignment */
+    }
+
+    /* Page Header - Exact Rijksoverheid.nl structure */
+    .page-header {
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-header-top {
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      border-bottom: 3px solid #E6E6E6;
+    }
+
+    /* Center the logo container like rijksoverheid.nl */
+    .page-header-top .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Brand/Logo area - exact rijksoverheid.nl styling */
+    .page-header-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      text-decoration: none;
+      padding: 0;
+      margin: 0;
+      position: relative;
+      width: 100%;
+    }
+
+    .page-header-brand:hover {
+      opacity: 0.8;
+    }
+
+    .page-header-brand:focus {
+      outline: 2px solid #01689B;
+      outline-offset: 2px;
+    }
+
+    /* Official Rijksoverheid logo using SVG - centered */
+    .page-header-logo-icon {
+      width: 50px;
+      height: 100px;
+      flex-shrink: 0;
+      background-image: url('beeldmerk-rijksoverheid-desktop.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      margin: 0 auto;
+    }
+
+    /* Logo text - positioned to the right */
+    .page-header-logo-text {
+      display: flex;
+      align-items: center;
+      margin-left: 1rem;
+      position: absolute;
+      left: 50%;
+      transform: translateX(25px);
+    }
+
+    .page-header-logo-main {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #154273;
+      line-height: 1;
+      letter-spacing: normal;
+    }
+
+    /* Blue bar section */
+    .page-header-title {
+      background-color: #01689B;
+      padding: 0.75rem 0;
+    }
+
+    /* REMOVED: Custom padding override for proper alignment */
+    .page-header-title .container {
+      /* Removed: padding-left: 3.25rem; */
+      /* Now uses standard container padding */
+    }
+
+    .page-header-title h1 {
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 0.5rem 0;
+      color: #FFFFFF;
+    }
+
+    .page-header-title .lead {
+      font-size: 1.125rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #FFFFFF;
+      margin: 0 0 0.5rem 0;
+    }
+
+    /* Collaboration partners styling */
+    .collaboration-partners {
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* Navigation bar below header - BLUE like rijksoverheid.nl */
+    .page-nav {
+      background-color: #01689B;
+      border-bottom: none;
+      width: 100%;
+    }
+
+    .page-nav-list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 2.5rem; /* Increased from 2rem */
+    }
+
+    .page-nav-item {
+      padding: 0.75rem 0;
+    }
+
+    .page-nav-link {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 400;
+      transition: all 0.2s;
+      padding: 0.75rem 0;
+      position: relative;
+    }
+
+    .page-nav-link:hover {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* Add underline effect on hover like rijksoverheid */
+    .page-nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .page-nav-link:hover::after {
+      opacity: 1;
+    }
+
+    .page-nav-link:focus {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 4px; /* Increased for better visibility */
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 3rem; /* Reduce padding on tablets */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 2rem; /* Further reduce on mobile */
+      }
+
+      .page-header-brand {
+        padding: 0.75rem 0;
+      }
+
+      .page-header-logo-icon {
+        width: 40px;
+        height: 80px;
+      }
+
+      .page-header-logo-main {
+        font-size: 1.25rem;
+      }
+
+      .page-header-title {
+        padding: 1.25rem 0;
+      }
+
+      .page-header-title h1 {
+        font-size: 1.5rem;
+      }
+
+      .page-header-title .lead {
+        font-size: 1rem;
+      }
+
+      .collaboration-partners {
+        font-size: 0.75rem;
+      }
+
+      .page-nav-list {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .page-nav-item {
+        padding: 0.5rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem; /* Minimum padding for small screens */
+      }
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #154273;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #01689B;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #154273;
+      margin-bottom: 1rem;
+    }
+
+    /* Paragraph */
+    p {
+      margin-bottom: 1rem;
+      color: #154273;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* UPDATED: Alert with proper alignment using box-shadow */
+    .alert {
+      background-color: #E6F4F9;
+      box-shadow: inset 4px 0 0 #01689B; /* Using inset shadow instead of border */
+      padding: 1.5rem 2rem; /* Increased padding for better proportion */
+      margin-bottom: 2rem;
+      border-radius: 0;
+    }
+
+    .alert p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .alert strong {
+      font-weight: 700;
+    }
+
+    .alert-success {
+      background-color: #D4F1E5;
+      box-shadow: inset 4px 0 0 #007B5F; /* Green shadow for success */
+    }
+
+    /* UPDATED: Surface with consistent alignment */
+    .surface {
+      background-color: #FFFFFF;
+      padding: 3rem; /* Increased from 2.5rem */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+      margin-left: 0; /* Ensure alignment */
+      margin-right: 0;
+    }
+
+    .surface-well {
+      background-color: #F7F7F7;
+      padding: 1.25rem;
+      border: 1px solid #E0E0E0;
+    }
+
+    /* UPDATED: Form Elements with improved spacing */
+    .form-section {
+      margin-bottom: 3.5rem; /* Increased from 3rem */
+    }
+
+    .form-field {
+      margin-bottom: 2rem; /* Increased from 1.5rem */
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: #154273;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .form-label-required::after {
+      content: ' *';
+      color: #D52B1E;
+      font-size: 1.125rem;
+    }
+
+    .form-description {
+      font-size: 1rem;
+      color: #5C6978;
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 0.875rem;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #154273;
+      background-color: #FFFFFF;
+      border: 2px solid #8F9BB3;
+      border-radius: 3px;
+      transition: border-color 0.15s ease-in-out;
+      min-height: 48px;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: #01689B;
+      box-shadow: 0 0 0 3px rgba(1, 104, 155, 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Checkbox styling */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding: 0.875rem;
+      cursor: pointer;
+      border-radius: 3px;
+      border: 2px solid transparent;
+      transition: all 0.15s ease-in-out;
+      font-size: 1rem;
+      line-height: 1.5;
+      min-height: 48px;
+    }
+
+    .checkbox-label:hover {
+      background-color: #F7F9FB;
+      border-color: #E6F4F9;
+    }
+
+    .checkbox-input {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-top: 0.125rem;
+      cursor: pointer;
+      accent-color: #01689B;
+      flex-shrink: 0;
+    }
+
+    /* Buttons - Rijkshuisstijl styling */
+    .button {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      border: 2px solid transparent;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      width: 100%;
+      min-height: 48px;
+    }
+
+    .button-primary {
+      background-color: #01689B;
+      color: #FFFFFF;
+      border-color: #01689B;
+    }
+
+    .button-primary:hover:not(:disabled) {
+      background-color: #014B70;
+      border-color: #014B70;
+    }
+
+    .button-primary:disabled {
+      background-color: #C6C6C6;
+      border-color: #C6C6C6;
+      color: #767676;
+      cursor: not-allowed;
+    }
+
+    .button-secondary {
+      background-color: #FFFFFF;
+      color: #01689B;
+      border-color: #01689B;
+    }
+
+    .button-secondary:hover {
+      background-color: #E6F4F9;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .button-group .button {
+      flex: 1;
+    }
+
+    /* Lists */
+    .list {
+      list-style: disc;
+      padding-left: 1.5rem;
+    }
+
+    .list-item {
+      margin-bottom: 0.5rem;
+      color: #154273;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Definition list */
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1rem;
+    }
+
+    dt {
+      font-weight: 600;
+      color: #154273;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    dd {
+      color: #154273;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Page Footer - Rijksoverheid stijl */
+    .page-footer {
+      background-color: #154273;
+      color: #FFFFFF;
+      padding: 3rem 0 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .page-footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .page-footer-section h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    .page-footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .page-footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .page-footer-links a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .page-footer-links a:hover {
+      text-decoration: none;
+    }
+
+    .page-footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 1.5rem;
+      text-align: center;
+    }
+
+    .page-footer-bottom p {
+      color: #FFFFFF;
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Utility */
+    .hidden {
+      display: none;
+    }
+
+    .summary-section {
+      margin-bottom: 2rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* UPDATED: Skip link with proper alignment */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 4rem; /* Aligned with new container padding */
+      background-color: #01689B;
+      color: #FFFFFF;
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 9999;
+      border-radius: 0 0 4px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Focus indicator improvements */
+    *:focus {
+      outline-offset: 4px; /* Increased for better visibility */
+    }
+
+    /* Responsive padding for alert and surface */
+    @media (max-width: 768px) {
+      .alert {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .surface {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .alert {
+        padding: 1rem;
+      }
+
+      .surface {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link voor toegankelijkheid -->
+  <a href="#main-content" class="skip-link">Spring naar hoofdinhoud</a>
+
+  <!-- Page Header - Enhanced Rijkshuisstijl -->
+  <header class="page-header" role="banner">
+    <!-- Logo balk met verbeterde semantiek -->
+    <div class="page-header-top">
+      <div class="container">
+        <a href="https://www.rijksoverheid.nl"
+           class="page-header-brand"
+           aria-label="Rijksoverheid - Terug naar homepage">
+          <div class="page-header-logo-icon" role="img" aria-label="Rijksoverheid logo met kroontje"></div>
+          <div class="page-header-logo-text">
+            <span class="page-header-logo-main">Rijksoverheid</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Title balk met verbeterde visuele hierarchie -->
+    <div class="page-header-title" role="region" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">Project Virtuele Assistent</h1>
+        <p class="collaboration-partners">
+          Een samenwerking van MinBZK, VNG Realisatie, DatalabGO en Gemeente Montferland
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- UPDATED: Main Content with improved padding -->
+  <main id="main-content" class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+
+    <!-- UPDATED: Alert with proper alignment -->
+    <div class="alert">
+      <p style="margin-bottom: 0.75rem;">
+        <strong>Stel eenvoudig uw AI-assistent in</strong>
+      </p>
+      <p>
+        Deze wizard configureert automatisch alle benodigde componenten en deployment instellingen voor uw organisatie.
+      </p>
+    </div>
+
+    <!-- Configuration Form -->
+    <div id="configForm" class="surface">
+      <form id="wizardForm">
+
+        <!-- 1. Doel en Functie (START HIER) -->
+        <section class="form-section">
+          <h2>1. Doel en functie</h2>
+
+          <div class="form-field">
+            <label for="description" class="form-label form-label-required">
+              Waarvoor wilt u deze virtuele assistent inzetten?
+            </label>
+            <textarea
+              id="description"
+              name="description"
+              class="form-textarea"
+              placeholder="Voorbeeld: Deze bot helpt inwoners van Utrecht met vragen over afvalverwerking, gemeentelijke diensten en het maken van afspraken. De bot is bedoeld voor burgers die snel antwoord willen op veelgestelde vragen, 24/7 beschikbaar."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="targetAudience" class="form-label form-label-required">
+              Primaire doelgroep
+            </label>
+            <select id="targetAudience" name="targetAudience" class="form-select" required>
+              <option value="">-- Selecteer doelgroep --</option>
+              <option value="burgers">Burgers / Inwoners</option>
+              <option value="ondernemers">Ondernemers / Bedrijven</option>
+              <option value="ambtenaren">Interne medewerkers / Ambtenaren</option>
+              <option value="professionals">Professionals (zorg, onderwijs, etc.)</option>
+              <option value="gemengd">Gemengde doelgroep</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="toneOfVoice" class="form-label form-label-required">
+              Tone of voice
+            </label>
+            <select id="toneOfVoice" name="toneOfVoice" class="form-select" required>
+              <option value="">-- Selecteer tone of voice --</option>
+              <option value="formeel">Formeel (u-vorm, ambtelijk)</option>
+              <option value="vriendelijk">Vriendelijk formeel (u-vorm, toegankelijk)</option>
+              <option value="informeel">Informeel (je/jij-vorm, laagdrempelig)</option>
+              <option value="neutraal">Neutraal zakelijk</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- 2. Bot Identiteit -->
+        <section class="form-section">
+          <h2>2. Bot identiteit</h2>
+
+          <div class="form-field">
+            <label for="botName" class="form-label form-label-required">
+              Bot naam
+            </label>
+            <p class="form-description">
+              De naam waarmee de bot zich voorstelt aan gebruikers
+            </p>
+            <input
+              type="text"
+              id="botName"
+              name="botName"
+              class="form-input"
+              placeholder="Bijv: Gemeente Assistent, UWV Helper, BZK Chatbot"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="organization" class="form-label form-label-required">
+              Organisatie
+            </label>
+            <input
+              type="text"
+              id="organization"
+              name="organization"
+              class="form-input"
+              placeholder="Bijv: Gemeente Utrecht, Ministerie van BZK, UWV"
+              required
+            >
+          </div>
+        </section>
+
+        <!-- 3. Kennisbronnen -->
+        <section class="form-section">
+          <h2>3. Kennisbronnen</h2>
+          <p>
+            Selecteer waar de bot informatie vandaan moet halen <span style="color: #D52B1E;">*</span>
+          </p>
+
+          <fieldset style="border: none; padding: 0; margin: 0;">
+            <legend class="sr-only">Kennisbronnen selectie</legend>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="knowledgeSource" value="vector-db" class="checkbox-input">
+                <span>Vector Database (kennisbank documenten, PDFs, Word files)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="knowledgeSource" value="urls" class="checkbox-input" id="urlsCheckbox">
+                <span>Website URL(s) (eigen website, APV, regelgeving)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="knowledgeSource" value="sql-db" class="checkbox-input">
+                <span>SQL Database (gestructureerde data)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="knowledgeSource" value="zaaksysteem" class="checkbox-input">
+                <span>Zaaksysteem (OpenZaak, Decos, etc.)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="knowledgeSource" value="api" class="checkbox-input">
+                <span>Externe API's (BAG, KVK, etc.)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- URL input field (conditionally shown) -->
+          <div class="form-field" id="urlField" style="display: none; margin-top: 1rem; padding: 1rem; background-color: #F7F9FB; border-radius: 4px;">
+            <label for="sourceUrls" class="form-label">
+              Website URL(s)
+            </label>
+            <p class="form-description">
+              Voer één of meerdere URLs in, gescheiden door een enter. De bot zal deze websites indexeren.
+            </p>
+            <textarea
+              id="sourceUrls"
+              name="sourceUrls"
+              class="form-textarea"
+              rows="4"
+              placeholder="https://www.gemeenteutrecht.nl&#10;https://www.gemeenteutrecht.nl/regels&#10;https://lokaleregelgeving.overheid.nl/CVDR12345"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- 4. AI Model & Deployment -->
+        <section class="form-section">
+          <h2>4. AI Model en infrastructuur</h2>
+
+          <div class="form-field">
+            <label for="llmModel" class="form-label form-label-required">
+              Large Language Model
+            </label>
+            <p class="form-description">
+              Het AI-model dat de bot gebruikt voor het genereren van antwoorden
+            </p>
+            <select id="llmModel" name="llmModel" class="form-select" required>
+              <option value="">-- Selecteer een model --</option>
+              <option value="gpt-nl">GPT-NL (Rijkscloud, aanbevolen voor overheid)</option>
+              <option value="claude">Claude 3.5 Sonnet (hoge kwaliteit)</option>
+              <option value="llama-3">Llama 3.1 (Open-source, on-premise)</option>
+              <option value="mistral">Mistral (Open-source, EU)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="deploymentPlatform" class="form-label form-label-required">
+              Deployment platform
+            </label>
+            <select id="deploymentPlatform" name="deploymentPlatform" class="form-select" required>
+              <option value="">-- Selecteer een platform --</option>
+              <option value="azure">Azure Cloud (Microsoft)</option>
+              <option value="aws">AWS Cloud (Amazon)</option>
+              <option value="gcp">Google Cloud Platform</option>
+              <option value="on-premise">On-premise (eigen infrastructuur)</option>
+              <option value="externe-partij">Externe partij</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- 5. Deployment Kanalen -->
+        <section class="form-section">
+          <h2>5. Deployment kanalen</h2>
+          <p>
+            Waar moet de bot beschikbaar komen? <span style="color: #D52B1E;">*</span>
+          </p>
+
+          <fieldset style="border: none; padding: 0; margin: 0;">
+            <legend class="sr-only">Deployment kanalen selectie</legend>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="deploymentChannel" value="website" class="checkbox-input">
+                <span>Website widget (chat popup op website)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="deploymentChannel" value="teams" class="checkbox-input">
+                <span>Microsoft Teams (interne communicatie)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="deploymentChannel" value="whatsapp" class="checkbox-input">
+                <span>WhatsApp Business (externe communicatie)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="deploymentChannel" value="intranet" class="checkbox-input">
+                <span>Intranet portaal (sharepoint, etc.)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="deploymentChannel" value="api" class="checkbox-input">
+                <span>API endpoint (voor eigen integraties)</span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- 6. Aanvullende instellingen -->
+        <section class="form-section">
+          <h2>6. Aanvullende instellingen</h2>
+
+          <div class="form-field">
+            <label for="language" class="form-label form-label-required">
+              Taalondersteuning
+            </label>
+            <select id="language" name="language" class="form-select" required>
+              <option value="">-- Selecteer talen --</option>
+              <option value="nl">Alleen Nederlands</option>
+              <option value="nl-en">Nederlands + Engels</option>
+              <option value="multi">Meertalig (NL, EN, + andere)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="escalation" class="form-label form-label-required">
+              Escalatie naar mens
+            </label>
+            <p class="form-description">
+              Wat gebeurt er als de bot de vraag niet kan beantwoorden?
+            </p>
+            <select id="escalation" name="escalation" class="form-select" required>
+              <option value="">-- Selecteer escalatie --</option>
+              <option value="contact-form">Doorverwijzen naar contactformulier</option>
+              <option value="live-agent">Doorschakelen naar live agent (indien beschikbaar)</option>
+              <option value="phone">Telefoonnummer tonen</option>
+              <option value="email">E-mailadres tonen</option>
+              <option value="none">Geen escalatie (bot geeft aan het niet te weten)</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Submit Button -->
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #E0E0E0;">
+          <button type="submit" class="button button-primary">
+            Controleer configuratie en ga naar overzicht →
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Summary Screen (initially hidden) -->
+    <div id="summaryScreen" class="hidden">
+      <div class="surface">
+        <div class="alert alert-success" style="margin-bottom: 2rem;">
+          <p style="margin-bottom: 0.5rem;"><strong>✓ Configuratie compleet</strong></p>
+          <p style="margin-bottom: 0;">
+            Controleer onderstaande instellingen voordat u deployment start
+          </p>
+        </div>
+
+        <!-- Doel en Functie Summary -->
+        <section class="summary-section">
+          <h3>1. Doel en functie</h3>
+          <div class="surface-well">
+            <dl>
+              <dt>Beschrijving:</dt>
+              <dd id="summary-description"></dd>
+              <dt>Doelgroep:</dt>
+              <dd id="summary-targetAudience"></dd>
+              <dt>Tone of voice:</dt>
+              <dd id="summary-toneOfVoice"></dd>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Bot Identiteit Summary -->
+        <section class="summary-section">
+          <h3>2. Bot identiteit</h3>
+          <div class="surface-well">
+            <dl>
+              <dt>Bot naam:</dt>
+              <dd id="summary-botName"></dd>
+              <dt>Organisatie:</dt>
+              <dd id="summary-organization"></dd>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Kennisbronnen Summary -->
+        <section class="summary-section">
+          <h3>3. Kennisbronnen</h3>
+          <div class="surface-well">
+            <ul class="list" id="summary-knowledgeSources"></ul>
+          </div>
+        </section>
+
+        <!-- Technische configuratie Summary -->
+        <section class="summary-section">
+          <h3>4. Technische configuratie</h3>
+          <div class="surface-well">
+            <dl>
+              <dt>LLM Model:</dt>
+              <dd id="summary-llmModel"></dd>
+              <dt>Platform:</dt>
+              <dd id="summary-deploymentPlatform"></dd>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Deployment kanalen Summary -->
+        <section class="summary-section">
+          <h3>5. Deployment kanalen</h3>
+          <div class="surface-well">
+            <ul class="list" id="summary-deploymentChannels"></ul>
+          </div>
+        </section>
+
+        <!-- Aanvullende instellingen Summary -->
+        <section class="summary-section">
+          <h3>6. Aanvullende instellingen</h3>
+          <div class="surface-well">
+            <dl>
+              <dt>Taalondersteuning:</dt>
+              <dd id="summary-language"></dd>
+              <dt>Escalatie:</dt>
+              <dd id="summary-escalation"></dd>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Auto Configuration Alert -->
+        <div class="alert">
+          <p style="margin-bottom: 0.5rem;"><strong>🤖 Automatische configuratie</strong></p>
+          <p style="margin-bottom: 0;">
+            Bij deployment worden automatisch geconfigureerd: <strong>LLM node</strong> (met gekozen model),
+            <strong>embedding node</strong> (voor semantische zoeken), <strong>memory node</strong> (conversatie context),
+            <strong>kennisbank nodes</strong> (met alle gekozen bronnen en koppelvlakken), <strong>eval node</strong>
+            (kwaliteitsmonitoring), en <strong>systeeminstructies</strong> (AI-gegenereerd uit uw beschrijving,
+            doelgroep en tone of voice).<br><br>
+            <strong>Geschatte deploymenttijd:</strong> 5-10 minuten
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button type="button" id="backButton" class="button button-secondary">
+          ← Terug naar configuratie
+        </button>
+        <button type="button" id="deployButton" class="button button-primary">
+          🚀 Start deployment
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Page Footer -->
+  <footer class="page-footer">
+    <div class="container">
+      <div class="page-footer-content">
+        <!-- Service sectie -->
+        <div class="page-footer-section">
+          <h3>Service</h3>
+          <ul class="page-footer-links">
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Help en informatie</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+
+        <!-- Over sectie -->
+        <div class="page-footer-section">
+          <h3>Over Project Virtuele Assistent</h3>
+          <ul class="page-footer-links">
+            <li><a href="#">Over dit project</a></li>
+            <li><a href="#">Privacyverklaring</a></li>
+            <li><a href="#">Toegankelijkheid</a></li>
+          </ul>
+        </div>
+
+        <!-- Platform sectie -->
+        <div class="page-footer-section">
+          <h3>Platform</h3>
+          <ul class="page-footer-links">
+            <li><a href="#">Documentatie</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">API Reference</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-footer-bottom">
+        <p>
+          Project Virtuele Assistent - Modulair AI framework voor de Nederlandse overheid
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Show/hide URL field when URLs checkbox is checked
+    document.getElementById('urlsCheckbox').addEventListener('change', function() {
+      const urlField = document.getElementById('urlField');
+      if (this.checked) {
+        urlField.style.display = 'block';
+      } else {
+        urlField.style.display = 'none';
+        document.getElementById('sourceUrls').value = '';
+      }
+    });
+
+    // Label mapping voor betere leesbaarheid in summary
+    const labels = {
+      knowledgeSource: {
+        'vector-db': 'Vector Database (kennisbank documenten, PDFs, Word files)',
+        'urls': 'Website URL(s)',
+        'sql-db': 'SQL Database (gestructureerde data)',
+        'zaaksysteem': 'Zaaksysteem (OpenZaak, Decos, etc.)',
+        'api': 'Externe API\'s (BAG, KVK, etc.)'
+      },
+      llmModel: {
+        'gpt-nl': 'GPT-NL (Rijkscloud, aanbevolen voor overheid)',
+        'claude': 'Claude 3.5 Sonnet (hoge kwaliteit)',
+        'llama-3': 'Llama 3.1 (Open-source, on-premise)',
+        'mistral': 'Mistral (Open-source, EU)'
+      },
+      deploymentPlatform: {
+        'azure': 'Azure Cloud (Microsoft)',
+        'aws': 'AWS Cloud (Amazon)',
+        'gcp': 'Google Cloud Platform',
+        'on-premise': 'On-premise (eigen infrastructuur)',
+        'externe-partij': 'Externe partij'
+      },
+      deploymentChannel: {
+        'website': 'Website widget (chat popup op website)',
+        'teams': 'Microsoft Teams (interne communicatie)',
+        'whatsapp': 'WhatsApp Business (externe communicatie)',
+        'intranet': 'Intranet portaal (sharepoint, etc.)',
+        'api': 'API endpoint (voor eigen integraties)'
+      },
+      targetAudience: {
+        'burgers': 'Burgers / Inwoners',
+        'ondernemers': 'Ondernemers / Bedrijven',
+        'ambtenaren': 'Interne medewerkers / Ambtenaren',
+        'professionals': 'Professionals (zorg, onderwijs, etc.)',
+        'gemengd': 'Gemengde doelgroep'
+      },
+      toneOfVoice: {
+        'formeel': 'Formeel (u-vorm, ambtelijk)',
+        'vriendelijk': 'Vriendelijk formeel (u-vorm, toegankelijk)',
+        'informeel': 'Informeel (je/jij-vorm, laagdrempelig)',
+        'neutraal': 'Neutraal zakelijk'
+      },
+      language: {
+        'nl': 'Alleen Nederlands',
+        'nl-en': 'Nederlands + Engels',
+        'multi': 'Meertalig (NL, EN, + andere)'
+      },
+      escalation: {
+        'contact-form': 'Doorverwijzen naar contactformulier',
+        'live-agent': 'Doorschakelen naar live agent (indien beschikbaar)',
+        'phone': 'Telefoonnummer tonen',
+        'email': 'E-mailadres tonen',
+        'none': 'Geen escalatie (bot geeft aan het niet te weten)'
+      }
+    };
+
+    // Form submit handler
+    document.getElementById('wizardForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+
+      // Get form values
+      const description = formData.get('description');
+      const targetAudience = formData.get('targetAudience');
+      const toneOfVoice = formData.get('toneOfVoice');
+      const botName = formData.get('botName');
+      const organization = formData.get('organization');
+      const llmModel = formData.get('llmModel');
+      const deploymentPlatform = formData.get('deploymentPlatform');
+      const language = formData.get('language');
+      const escalation = formData.get('escalation');
+      const sourceUrls = formData.get('sourceUrls');
+
+      // Get checked values
+      const knowledgeSources = formData.getAll('knowledgeSource');
+      const deploymentChannels = formData.getAll('deploymentChannel');
+
+      // Validate that at least one checkbox is selected
+      if (knowledgeSources.length === 0) {
+        alert('Selecteer minimaal één kennisbron');
+        return;
+      }
+
+      if (deploymentChannels.length === 0) {
+        alert('Selecteer minimaal één deployment kanaal');
+        return;
+      }
+
+      // Validate URLs if URLs checkbox is checked
+      if (knowledgeSources.includes('urls') && !sourceUrls.trim()) {
+        alert('Vul minimaal één URL in wanneer "Website URL(s)" is geselecteerd');
+        document.getElementById('sourceUrls').focus();
+        return;
+      }
+
+      // Populate summary
+      document.getElementById('summary-description').textContent = description;
+      document.getElementById('summary-targetAudience').textContent = labels.targetAudience[targetAudience];
+      document.getElementById('summary-toneOfVoice').textContent = labels.toneOfVoice[toneOfVoice];
+      document.getElementById('summary-botName').textContent = botName;
+      document.getElementById('summary-organization').textContent = organization;
+      document.getElementById('summary-llmModel').textContent = labels.llmModel[llmModel];
+      document.getElementById('summary-deploymentPlatform').textContent = labels.deploymentPlatform[deploymentPlatform];
+      document.getElementById('summary-language').textContent = labels.language[language];
+      document.getElementById('summary-escalation').textContent = labels.escalation[escalation];
+
+      // Populate knowledge sources list
+      const ksList = document.getElementById('summary-knowledgeSources');
+      ksList.innerHTML = '';
+      knowledgeSources.forEach(source => {
+        const li = document.createElement('li');
+        li.className = 'list-item';
+        li.textContent = labels.knowledgeSource[source];
+
+        // If URLs, add the actual URLs as sub-items
+        if (source === 'urls' && sourceUrls.trim()) {
+          li.textContent += ':';
+          const urlList = document.createElement('ul');
+          urlList.style.marginTop = '0.5rem';
+          urlList.style.marginLeft = '1.5rem';
+          sourceUrls.split('\n').forEach(url => {
+            if (url.trim()) {
+              const urlLi = document.createElement('li');
+              urlLi.textContent = url.trim();
+              urlLi.style.fontSize = '0.9375rem';
+              urlLi.style.color = '#5C6978';
+              urlList.appendChild(urlLi);
+            }
+          });
+          li.appendChild(urlList);
+        }
+
+        ksList.appendChild(li);
+      });
+
+      // Populate deployment channels list
+      const dcList = document.getElementById('summary-deploymentChannels');
+      dcList.innerHTML = '';
+      deploymentChannels.forEach(channel => {
+        const li = document.createElement('li');
+        li.className = 'list-item';
+        li.textContent = labels.deploymentChannel[channel];
+        dcList.appendChild(li);
+      });
+
+      // Show summary, hide form
+      document.getElementById('configForm').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.remove('hidden');
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    });
+
+    // Back button handler
+    document.getElementById('backButton').addEventListener('click', function() {
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('configForm').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    });
+
+    // Deploy button handler
+    document.getElementById('deployButton').addEventListener('click', function() {
+      alert('🚀 Deployment gestart!\n\n' +
+            'De volgende stappen worden automatisch uitgevoerd:\n\n' +
+            '1. LLM node configuratie\n' +
+            '2. Embedding node opzetten\n' +
+            '3. Memory node activeren\n' +
+            '4. Kennisbank nodes koppelen\n' +
+            '5. Eval node configureren\n' +
+            '6. Systeeminstructies genereren\n' +
+            '7. Deployment naar gekozen kanalen\n\n' +
+            'Geschatte deploymenttijd: 5-10 minuten\n\n' +
+            '(Dit is een mockup - in productie zou hier de daadwerkelijke deployment flow starten)');
+    });
+  </script>
+
+</body>
+</html>

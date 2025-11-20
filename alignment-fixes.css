@@ -1,0 +1,168 @@
+/* Alignment Fixes for VA Mockup - Rijkshuisstijl Compliance */
+
+/* ========================================
+   1. CONSISTENT CONTAINER ALIGNMENT
+   ======================================== */
+
+/* Base container with increased, consistent padding */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4rem; /* Increased from 2rem for better alignment */
+}
+
+/* Remove custom padding from blue banner to maintain alignment */
+.page-header-title .container {
+  /* Removed: padding-left: 3.25rem; */
+  /* Now inherits standard container padding */
+}
+
+/* ========================================
+   2. ALERT BOX ALIGNMENT FIXES
+   ======================================== */
+
+/* Option A: Compensate for border with negative margin */
+.alert {
+  background-color: #E6F4F9;
+  border-left: 4px solid #01689B;
+  padding: 1.5rem 2rem; /* Increased padding for better proportion */
+  margin-bottom: 2rem;
+  margin-left: -4px; /* Compensate for 4px border */
+  border-radius: 0;
+}
+
+/* Option B: Use inset box-shadow instead of border (preferred) */
+.alert-shadow {
+  background-color: #E6F4F9;
+  box-shadow: inset 4px 0 0 #01689B;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0;
+}
+
+/* ========================================
+   3. MAIN CONTENT ALIGNMENT
+   ======================================== */
+
+/* Ensure main content aligns with header */
+main.container {
+  padding-top: 3rem; /* Increased from 2rem */
+  padding-bottom: 3rem;
+}
+
+/* Surface elements should respect container padding */
+.surface {
+  background-color: #FFFFFF;
+  padding: 3rem; /* Increased from 2.5rem */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  /* Remove any left/right margins to align with container edge */
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ========================================
+   4. RESPONSIVE ALIGNMENT
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 3rem; /* Reduce padding on tablets */
+  }
+
+  .alert {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .surface {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 2rem; /* Further reduce on mobile */
+  }
+
+  .alert {
+    padding: 1rem 1.25rem;
+    margin-left: -4px; /* Maintain compensation */
+  }
+
+  .surface {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem; /* Minimum padding for small screens */
+  }
+
+  .alert {
+    padding: 1rem;
+    margin-left: -4px;
+  }
+
+  .surface {
+    padding: 1rem;
+  }
+}
+
+/* ========================================
+   5. VISUAL RHYTHM IMPROVEMENTS
+   ======================================== */
+
+/* Create consistent vertical spacing */
+.form-section {
+  margin-bottom: 3.5rem; /* Increased from 3rem */
+}
+
+.form-field {
+  margin-bottom: 2rem; /* Increased from 1.5rem */
+}
+
+/* Ensure navigation aligns with content */
+.page-nav .container {
+  /* Inherits standard container padding */
+}
+
+.page-nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2.5rem; /* Increased from 2rem */
+}
+
+/* ========================================
+   6. OPTIONAL GRID OVERLAY FOR TESTING
+   ======================================== */
+
+/* Enable with class="show-grid" on body for alignment testing */
+.show-grid .container::before {
+  content: '';
+  position: absolute;
+  left: 4rem;
+  right: 4rem;
+  top: 0;
+  height: 100%;
+  border-left: 1px dashed rgba(255, 0, 0, 0.3);
+  border-right: 1px dashed rgba(255, 0, 0, 0.3);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ========================================
+   7. ACCESSIBILITY IMPROVEMENTS
+   ======================================== */
+
+/* Ensure focus indicators align properly */
+*:focus {
+  outline-offset: 4px; /* Increased for better visibility */
+}
+
+/* Skip link positioning adjustment */
+.skip-link:focus {
+  left: 4rem; /* Align with new container padding */
+}

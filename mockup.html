@@ -29,7 +29,7 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 4rem;
     }
     
     /* Page Header - Exact Rijksoverheid.nl structure */
@@ -57,10 +57,13 @@
     .page-header-brand {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      justify-content: center;
+      gap: 0;
       text-decoration: none;
       padding: 0;
       margin: 0;
+      position: relative;
+      width: 100%;
     }
 
     .page-header-brand:hover {
@@ -72,7 +75,7 @@
       outline-offset: 2px;
     }
 
-    /* Official Rijksoverheid logo using SVG */
+    /* Official Rijksoverheid logo using SVG - centered */
     .page-header-logo-icon {
       width: 50px;
       height: 100px;
@@ -81,12 +84,17 @@
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
+      margin: 0 auto;
     }
 
-    /* Logo text */
+    /* Logo text - positioned to the right */
     .page-header-logo-text {
       display: flex;
       align-items: center;
+      margin-left: 1rem;
+      position: absolute;
+      left: 50%;
+      transform: translateX(25px);
     }
 
     .page-header-logo-main {
@@ -102,6 +110,7 @@
       background-color: #01689B;
       padding: 0.75rem 0;
     }
+
 
     .page-header-title h1 {
       font-size: 2rem;
@@ -255,8 +264,9 @@
     .alert {
       background-color: #E6F4F9;
       border-left: 4px solid #01689B;
-      padding: 1rem 1.25rem;
+      padding: 0.75rem 2rem;
       margin-bottom: 2rem;
+      margin-left: -4px;
       border-radius: 0;
     }
     
@@ -591,9 +601,9 @@
     <!-- Title balk met verbeterde visuele hierarchie -->
     <div class="page-header-title" role="region" aria-labelledby="page-title">
       <div class="container">
-        <h1 id="page-title">Project Virtuele Assistent</h1>
+        <h1 id="page-title">De Virtuele Assistent</h1>
         <p class="collaboration-partners">
-          Een samenwerking van Ministerie van BZK, VNG Realisatie, DatalabGO en Gemeente Montferland
+          Een samenwerking van MinBZK, VNG Realisatie, DatalabGO en Gemeente Montferland
         </p>
       </div>
     </div>
@@ -608,8 +618,7 @@
         <strong>Stel eenvoudig uw AI-assistent in</strong>
       </p>
       <p>
-        Deze wizard configureert automatisch alle benodigde componenten
-        (LLM node, kennisbank, memory, eval) en deployment instellingen voor uw organisatie.
+        Deze wizard configureert automatisch alle benodigde componenten en deployment instellingen voor uw organisatie.
       </p>
     </div>
 
@@ -629,7 +638,7 @@
               id="description"
               name="description"
               class="form-textarea"
-              placeholder="Voorbeeld: Deze bot helpt inwoners van Utrecht met vragen over afvalverwerking, gemeentelijke diensten en het maken van afspraken. De bot is bedoeld voor burgers die snel antwoord willen op veelgestelde vragen, 24/7 beschikbaar."
+              placeholder="Voorbeeld: Deze bot helpt inwoners van Enschede met vragen over afvalverwerking, gemeentelijke diensten en het maken van afspraken. De bot is bedoeld voor burgers die snel antwoord willen op veelgestelde vragen, 24/7 beschikbaar."
               required
             ></textarea>
           </div>
